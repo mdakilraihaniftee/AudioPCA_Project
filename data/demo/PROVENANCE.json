@@ -1,0 +1,13 @@
+{
+  "source": "Synthetic eSpeak text-to-speech, NOT real human recordings or FSDD",
+  "voices": [
+    "en-us+m1",
+    "en-us+f2",
+    "en+m3",
+    "en-sc+m2",
+    "en-us+m4",
+    "en+f3"
+  ],
+  "seed": 2026,
+  "recordings_per_voice_digit": 6
+}

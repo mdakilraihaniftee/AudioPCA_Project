@@ -1,0 +1,241 @@
+clip,method,k,true,predicted
+0_synth2_0,Indicator regression,10,0,0
+0_synth2_1,Indicator regression,10,0,0
+0_synth2_2,Indicator regression,10,0,0
+0_synth2_3,Indicator regression,10,0,0
+0_synth2_4,Indicator regression,10,0,0
+0_synth2_5,Indicator regression,10,0,0
+1_synth2_0,Indicator regression,10,1,4
+1_synth2_1,Indicator regression,10,1,4
+1_synth2_2,Indicator regression,10,1,1
+1_synth2_3,Indicator regression,10,1,1
+1_synth2_4,Indicator regression,10,1,1
+1_synth2_5,Indicator regression,10,1,1
+2_synth2_0,Indicator regression,10,2,2
+2_synth2_1,Indicator regression,10,2,2
+2_synth2_2,Indicator regression,10,2,2
+2_synth2_3,Indicator regression,10,2,2
+2_synth2_4,Indicator regression,10,2,2
+2_synth2_5,Indicator regression,10,2,2
+3_synth2_0,Indicator regression,10,3,3
+3_synth2_1,Indicator regression,10,3,3
+3_synth2_2,Indicator regression,10,3,3
+3_synth2_3,Indicator regression,10,3,3
+3_synth2_4,Indicator regression,10,3,3
+3_synth2_5,Indicator regression,10,3,3
+4_synth2_0,Indicator regression,10,4,4
+4_synth2_1,Indicator regression,10,4,4
+4_synth2_2,Indicator regression,10,4,4
+4_synth2_3,Indicator regression,10,4,4
+4_synth2_4,Indicator regression,10,4,4
+4_synth2_5,Indicator regression,10,4,4
+5_synth2_0,Indicator regression,10,5,5
+5_synth2_1,Indicator regression,10,5,5
+5_synth2_2,Indicator regression,10,5,5
+5_synth2_3,Indicator regression,10,5,5
+5_synth2_4,Indicator regression,10,5,5
+5_synth2_5,Indicator regression,10,5,5
+6_synth2_0,Indicator regression,10,6,6
+6_synth2_1,Indicator regression,10,6,6
+6_synth2_2,Indicator regression,10,6,6
+6_synth2_3,Indicator regression,10,6,6
+6_synth2_4,Indicator regression,10,6,6
+6_synth2_5,Indicator regression,10,6,6
+7_synth2_0,Indicator regression,10,7,7
+7_synth2_1,Indicator regression,10,7,7
+7_synth2_2,Indicator regression,10,7,7
+7_synth2_3,Indicator regression,10,7,7
+7_synth2_4,Indicator regression,10,7,7
+7_synth2_5,Indicator regression,10,7,7
+8_synth2_0,Indicator regression,10,8,8
+8_synth2_1,Indicator regression,10,8,8
+8_synth2_2,Indicator regression,10,8,8
+8_synth2_3,Indicator regression,10,8,8
+8_synth2_4,Indicator regression,10,8,8
+8_synth2_5,Indicator regression,10,8,8
+9_synth2_0,Indicator regression,10,9,9
+9_synth2_1,Indicator regression,10,9,9
+9_synth2_2,Indicator regression,10,9,9
+9_synth2_3,Indicator regression,10,9,9
+9_synth2_4,Indicator regression,10,9,9
+9_synth2_5,Indicator regression,10,9,9
+0_synth2_0,LDA,10,0,0
+0_synth2_1,LDA,10,0,0
+0_synth2_2,LDA,10,0,0
+0_synth2_3,LDA,10,0,0
+0_synth2_4,LDA,10,0,0
+0_synth2_5,LDA,10,0,0
+1_synth2_0,LDA,10,1,1
+1_synth2_1,LDA,10,1,1
+1_synth2_2,LDA,10,1,1
+1_synth2_3,LDA,10,1,1
+1_synth2_4,LDA,10,1,1
+1_synth2_5,LDA,10,1,1
+2_synth2_0,LDA,10,2,2
+2_synth2_1,LDA,10,2,2
+2_synth2_2,LDA,10,2,2
+2_synth2_3,LDA,10,2,2
+2_synth2_4,LDA,10,2,2
+2_synth2_5,LDA,10,2,2
+3_synth2_0,LDA,10,3,3
+3_synth2_1,LDA,10,3,3
+3_synth2_2,LDA,10,3,3
+3_synth2_3,LDA,10,3,3
+3_synth2_4,LDA,10,3,3
+3_synth2_5,LDA,10,3,3
+4_synth2_0,LDA,10,4,4
+4_synth2_1,LDA,10,4,4
+4_synth2_2,LDA,10,4,4
+4_synth2_3,LDA,10,4,4
+4_synth2_4,LDA,10,4,4
+4_synth2_5,LDA,10,4,4
+5_synth2_0,LDA,10,5,5
+5_synth2_1,LDA,10,5,5
+5_synth2_2,LDA,10,5,5
+5_synth2_3,LDA,10,5,5
+5_synth2_4,LDA,10,5,5
+5_synth2_5,LDA,10,5,5
+6_synth2_0,LDA,10,6,6
+6_synth2_1,LDA,10,6,6
+6_synth2_2,LDA,10,6,6
+6_synth2_3,LDA,10,6,6
+6_synth2_4,LDA,10,6,6
+6_synth2_5,LDA,10,6,6
+7_synth2_0,LDA,10,7,7
+7_synth2_1,LDA,10,7,7
+7_synth2_2,LDA,10,7,7
+7_synth2_3,LDA,10,7,7
+7_synth2_4,LDA,10,7,7
+7_synth2_5,LDA,10,7,7
+8_synth2_0,LDA,10,8,8
+8_synth2_1,LDA,10,8,8
+8_synth2_2,LDA,10,8,8
+8_synth2_3,LDA,10,8,8
+8_synth2_4,LDA,10,8,8
+8_synth2_5,LDA,10,8,8
+9_synth2_0,LDA,10,9,9
+9_synth2_1,LDA,10,9,9
+9_synth2_2,LDA,10,9,9
+9_synth2_3,LDA,10,9,9
+9_synth2_4,LDA,10,9,9
+9_synth2_5,LDA,10,9,9
+0_synth2_0,1-NN,30,0,0
+0_synth2_1,1-NN,30,0,0
+0_synth2_2,1-NN,30,0,0
+0_synth2_3,1-NN,30,0,0
+0_synth2_4,1-NN,30,0,0
+0_synth2_5,1-NN,30,0,0
+1_synth2_0,1-NN,30,1,1
+1_synth2_1,1-NN,30,1,1
+1_synth2_2,1-NN,30,1,1
+1_synth2_3,1-NN,30,1,1
+1_synth2_4,1-NN,30,1,1
+1_synth2_5,1-NN,30,1,1
+2_synth2_0,1-NN,30,2,2
+2_synth2_1,1-NN,30,2,2
+2_synth2_2,1-NN,30,2,2
+2_synth2_3,1-NN,30,2,2
+2_synth2_4,1-NN,30,2,2
+2_synth2_5,1-NN,30,2,2
+3_synth2_0,1-NN,30,3,3
+3_synth2_1,1-NN,30,3,3
+3_synth2_2,1-NN,30,3,3
+3_synth2_3,1-NN,30,3,3
+3_synth2_4,1-NN,30,3,3
+3_synth2_5,1-NN,30,3,3
+4_synth2_0,1-NN,30,4,4
+4_synth2_1,1-NN,30,4,4
+4_synth2_2,1-NN,30,4,4
+4_synth2_3,1-NN,30,4,4
+4_synth2_4,1-NN,30,4,4
+4_synth2_5,1-NN,30,4,4
+5_synth2_0,1-NN,30,5,5
+5_synth2_1,1-NN,30,5,5
+5_synth2_2,1-NN,30,5,5
+5_synth2_3,1-NN,30,5,5
+5_synth2_4,1-NN,30,5,5
+5_synth2_5,1-NN,30,5,5
+6_synth2_0,1-NN,30,6,6
+6_synth2_1,1-NN,30,6,6
+6_synth2_2,1-NN,30,6,6
+6_synth2_3,1-NN,30,6,6
+6_synth2_4,1-NN,30,6,6
+6_synth2_5,1-NN,30,6,6
+7_synth2_0,1-NN,30,7,7
+7_synth2_1,1-NN,30,7,7
+7_synth2_2,1-NN,30,7,7
+7_synth2_3,1-NN,30,7,7
+7_synth2_4,1-NN,30,7,7
+7_synth2_5,1-NN,30,7,7
+8_synth2_0,1-NN,30,8,8
+8_synth2_1,1-NN,30,8,8
+8_synth2_2,1-NN,30,8,8
+8_synth2_3,1-NN,30,8,8
+8_synth2_4,1-NN,30,8,8
+8_synth2_5,1-NN,30,8,8
+9_synth2_0,1-NN,30,9,9
+9_synth2_1,1-NN,30,9,9
+9_synth2_2,1-NN,30,9,9
+9_synth2_3,1-NN,30,9,9
+9_synth2_4,1-NN,30,9,9
+9_synth2_5,1-NN,30,9,9
+0_synth2_0,Raw descriptor 1-NN,384,0,0
+0_synth2_1,Raw descriptor 1-NN,384,0,0
+0_synth2_2,Raw descriptor 1-NN,384,0,0
+0_synth2_3,Raw descriptor 1-NN,384,0,0
+0_synth2_4,Raw descriptor 1-NN,384,0,0
+0_synth2_5,Raw descriptor 1-NN,384,0,0
+1_synth2_0,Raw descriptor 1-NN,384,1,1
+1_synth2_1,Raw descriptor 1-NN,384,1,1
+1_synth2_2,Raw descriptor 1-NN,384,1,1
+1_synth2_3,Raw descriptor 1-NN,384,1,1
+1_synth2_4,Raw descriptor 1-NN,384,1,1
+1_synth2_5,Raw descriptor 1-NN,384,1,1
+2_synth2_0,Raw descriptor 1-NN,384,2,2
+2_synth2_1,Raw descriptor 1-NN,384,2,2
+2_synth2_2,Raw descriptor 1-NN,384,2,2
+2_synth2_3,Raw descriptor 1-NN,384,2,2
+2_synth2_4,Raw descriptor 1-NN,384,2,2
+2_synth2_5,Raw descriptor 1-NN,384,2,2
+3_synth2_0,Raw descriptor 1-NN,384,3,3
+3_synth2_1,Raw descriptor 1-NN,384,3,3
+3_synth2_2,Raw descriptor 1-NN,384,3,3
+3_synth2_3,Raw descriptor 1-NN,384,3,3
+3_synth2_4,Raw descriptor 1-NN,384,3,3
+3_synth2_5,Raw descriptor 1-NN,384,3,3
+4_synth2_0,Raw descriptor 1-NN,384,4,4
+4_synth2_1,Raw descriptor 1-NN,384,4,4
+4_synth2_2,Raw descriptor 1-NN,384,4,4
+4_synth2_3,Raw descriptor 1-NN,384,4,4
+4_synth2_4,Raw descriptor 1-NN,384,4,4
+4_synth2_5,Raw descriptor 1-NN,384,4,4
+5_synth2_0,Raw descriptor 1-NN,384,5,5
+5_synth2_1,Raw descriptor 1-NN,384,5,5
+5_synth2_2,Raw descriptor 1-NN,384,5,5
+5_synth2_3,Raw descriptor 1-NN,384,5,5
+5_synth2_4,Raw descriptor 1-NN,384,5,5
+5_synth2_5,Raw descriptor 1-NN,384,5,5
+6_synth2_0,Raw descriptor 1-NN,384,6,6
+6_synth2_1,Raw descriptor 1-NN,384,6,6
+6_synth2_2,Raw descriptor 1-NN,384,6,6
+6_synth2_3,Raw descriptor 1-NN,384,6,6
+6_synth2_4,Raw descriptor 1-NN,384,6,6
+6_synth2_5,Raw descriptor 1-NN,384,6,6
+7_synth2_0,Raw descriptor 1-NN,384,7,7
+7_synth2_1,Raw descriptor 1-NN,384,7,7
+7_synth2_2,Raw descriptor 1-NN,384,7,7
+7_synth2_3,Raw descriptor 1-NN,384,7,7
+7_synth2_4,Raw descriptor 1-NN,384,7,7
+7_synth2_5,Raw descriptor 1-NN,384,7,7
+8_synth2_0,Raw descriptor 1-NN,384,8,8
+8_synth2_1,Raw descriptor 1-NN,384,8,8
+8_synth2_2,Raw descriptor 1-NN,384,8,8
+8_synth2_3,Raw descriptor 1-NN,384,8,8
+8_synth2_4,Raw descriptor 1-NN,384,8,8
+8_synth2_5,Raw descriptor 1-NN,384,8,8
+9_synth2_0,Raw descriptor 1-NN,384,9,9
+9_synth2_1,Raw descriptor 1-NN,384,9,9
+9_synth2_2,Raw descriptor 1-NN,384,9,9
+9_synth2_3,Raw descriptor 1-NN,384,9,9
+9_synth2_4,Raw descriptor 1-NN,384,9,9
+9_synth2_5,Raw descriptor 1-NN,384,9,9

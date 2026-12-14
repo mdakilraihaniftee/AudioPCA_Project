@@ -1,0 +1,5 @@
+method,k,validation_accuracy,test_accuracy,correct,total
+Indicator regression,10,0.9833333333333333,0.9666666666666667,58,60
+LDA,10,1.0,1.0,60,60
+1-NN,30,1.0,1.0,60,60
+Raw descriptor 1-NN,384,0.95,1.0,60,60
