@@ -1,0 +1,63 @@
+{
+  "dataset": "SYNTHETIC eSpeak demo (not FSDD)",
+  "seed": 42,
+  "sample_rate": 8000,
+  "frame": 400,
+  "hop": 200,
+  "n_clips": 360,
+  "speakers": {
+    "train": [
+      "synth5",
+      "synth4",
+      "synth1",
+      "synth0"
+    ],
+    "validation": [
+      "synth3"
+    ],
+    "test": [
+      "synth2"
+    ]
+  },
+  "split_counts": {
+    "train": 240,
+    "validation": 60,
+    "test": 60
+  },
+  "waveform": {
+    "training_frames_total": 4784,
+    "training_frames_used": 4784,
+    "input_dimension": 400,
+    "component_counts": [
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ]
+  },
+  "classification": {
+    "classifier": "1-NN",
+    "input_dimension": 384,
+    "component_counts": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "lda_component_counts": [
+      1,
+      2,
+      5,
+      9
+    ],
+    "lda_ridge": 0.001
+  }
+}

@@ -2,7 +2,139 @@
 
 A Python Quantitative Foundations project inspired by Project 4 (eigenfaces), with audio replacing images. The core algorithms follow C1–C4: change of basis, SVD, mean-centered PCA, least-squares regression on indicator responses, and Gaussian LDA with shared covariance. No deep learning or GPU is required.
 
-**Important:** Included results use 360 explicitly synthetic eSpeak spoken-digit WAVs (six voice configurations, 10 digits, six clips each), NOT human recordings from the Free Spoken Digit Dataset (FSDD). The execution environment could not access GitHub to download FSDD. Use the instructions below to run the real dataset before drawing scientific conclusions or submitting results as real-speech results. Synthetic voices are all from the same speech engine.
+The results below use 360 synthetic spoken-digit recordings from eSpeak. See the [Free Spoken Digit Dataset instructions](#real-dataset-free-spoken-digit-dataset) to run the experiments on human recordings.
+
+## Results at a glance
+
+- **Reconstruction:** At 200 retained dimensions, STFT PCA reduced held-out waveform error to **16.8%**, compared with **35.0%** for waveform PCA.
+- **Waveform baselines:** Waveform PCA had the lowest test error at every shared dimension. DCT came within **one percentage point** at 200 dimensions.
+- **Digit recognition:** With nine features and the same 1-NN classifier, LDA and DCT each classified **60 of 60** test clips correctly. PCA classified **59 of 60** correctly.
+
+[PDF report](Audio_PCA_Final_Report.pdf) · [Word report](Audio_PCA_Report_Word.docx) · [HTML listening report](results/demo/report.html) · [Run the project](#quick-start)
+
+## Experimental results
+
+### Dataset and evaluation
+
+The demo has six eSpeak voice configurations, each with six recordings per digit (0–9). The speaker-disjoint split uses seed 42. We fit the learned transforms with training data, use the validation voice to choose operating points, and report performance on the held-out test voice.
+
+| Split | Voice configurations | Clips |
+| --- | --- | ---: |
+| Training | `synth0`, `synth1`, `synth4`, `synth5` | 240 |
+| Validation | `synth3` | 60 |
+| Test | `synth2` | 60 |
+
+The test accuracies describe one synthetic voice with 60 clips. Reconstruction error and SNR measure waveform fidelity. [Split manifest](results/demo/split_manifest.csv) · [Experiment metrics](results/demo/metrics.json)
+
+### PCA variance and reconstruction
+
+Waveform PCA uses 400 time samples per frame. STFT PCA uses 402 real and imaginary values per frame. Here `k` is the number of retained dimensions.
+
+| Representation | Training frames | Input dimensions | Variance in first 10 PCs | `k` for 90% variance | `k` for 95% variance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Waveform | 4,784 | 400 | 20.3% | 164 | 235 |
+| Complex STFT | 5,264 | 402 | 34.0% | 106 | 152 |
+
+| Waveform PCA variance | STFT PCA variance |
+| --- | --- |
+| ![Waveform PCA scree plot and cumulative explained variance](results/demo/waveform_variance.png) | ![STFT PCA scree plot and cumulative explained variance](results/demo/stft_variance.png) |
+
+The table shows selected held-out reconstruction points. Relative L2 error and RMSE are lower-is-better. The storage ratio compares original sample count with coefficients plus one shared basis and mean. Values above 1× indicate fewer stored scalars under this model. [Storage assumptions](#storage-accounting)
+
+| Representation | `k` | Training variance | Test L2 error ↓ | Test RMSE ↓ | Test SNR ↑ | Storage ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Waveform | 20 | 34.0% | 85.7% | 0.0932 | 1.34 dB | 7.22× |
+| Waveform | 100 | 81.9% | 52.2% | 0.0567 | 5.65 dB | 1.46× |
+| Waveform | 164 | 90.1% | 40.0% | 0.0435 | 7.95 dB | 0.89× |
+| Waveform | 200 | 92.9% | 35.0% | 0.0381 | 9.11 dB | 0.73× |
+| Waveform | 400 | 100.0% | <0.01% | <0.0001 | 153.81 dB | 0.37× |
+| STFT | 20 | 52.0% | 77.1% | 0.0838 | 2.26 dB | 6.64× |
+| STFT | 100 | 89.1% | 40.9% | 0.0445 | 7.76 dB | 1.34× |
+| STFT | 106 | 90.0% | 39.4% | 0.0429 | 8.08 dB | 1.27× |
+| STFT | 200 | 98.0% | 16.8% | 0.0183 | 15.47 dB | 0.67× |
+| STFT | 250 | 99.5% | 5.4% | 0.0059 | 25.29 dB | 0.54× |
+
+Both representations still have about 40% test waveform error at their 90%-variance points. The smallest tested `k` meeting the 10% validation-error target was **250 for STFT PCA** (6.1% validation error, 5.4% test error) and **400 for waveform PCA** (numerically exact at full dimension). The full-dimension SNR is limited by the numerical floor. [Waveform metrics](results/demo/waveform_reconstruction.csv) · [STFT metrics](results/demo/stft_reconstruction.csv)
+
+| Waveform PCA quality | STFT PCA quality |
+| --- | --- |
+| ![Waveform PCA validation and test error and SNR by dimension](results/demo/waveform_quality.png) | ![STFT PCA validation and test error and SNR by dimension](results/demo/stft_quality.png) |
+
+<details>
+<summary>View PCA components and reconstructed examples</summary>
+
+| Waveform PCA components | STFT PCA components |
+| --- | --- |
+| ![Waveform mean and first five principal components](results/demo/waveform_components.png) | ![STFT mean and first five principal components](results/demo/stft_components.png) |
+
+| Waveform reconstruction examples | STFT reconstruction examples |
+| --- | --- |
+| ![Original and reconstructed digit waveforms and spectrograms for waveform PCA](results/demo/waveform_examples.png) | ![Original and reconstructed digit waveforms and spectrograms for STFT PCA](results/demo/stft_examples.png) |
+
+Open the HTML report in a browser from a local copy of the project to hear original and reconstructed digits 0, 3, and 7. [HTML listening report](results/demo/report.html) · [Demo WAV files](results/demo/audio/)
+
+</details>
+
+### Waveform reconstruction vs. alternative transforms
+
+All four methods use the same waveform frames and retain the same number of features. The table shows held-out relative L2 error. DCT closes much of the gap to PCA as the dimension increases, reaching 35.7% error at `k = 200` versus 35.0% for PCA. [Full reconstruction comparison](results/comparison/reconstruction_comparison.csv)
+
+| `k` | PCA ↓ | DCT ↓ | Haar wavelets ↓ | Random projection ↓ |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 98.1% | 99.9% | 99.9% | 99.6% |
+| 5 | 95.7% | 99.8% | 99.4% | 99.0% |
+| 10 | 91.8% | 99.3% | 98.4% | 98.1% |
+| 20 | 85.7% | 97.3% | 93.8% | 96.4% |
+| 50 | 69.7% | 75.4% | 80.9% | 90.6% |
+| 100 | 52.2% | 52.9% | 61.6% | 81.3% |
+| 200 | 35.0% | 35.7% | 41.2% | 61.3% |
+
+![Held-out waveform error and SNR across PCA, DCT, Haar wavelets, and random projection](results/comparison/reconstruction_comparison.png)
+
+### Digit classifiers on PCA features
+
+This experiment varies the classifier. The first three rows use PCA on 384-dimensional time–frequency descriptors and select `k` by validation accuracy. The last row uses all 384 original features with 1-NN. PCA with 1-NN matched the raw baseline on the test voice with 30 features and improved validation accuracy from 95% to 100%. [Classifier summary](results/demo/classification_summary.csv) · [Per-clip predictions](results/demo/classification_predictions.csv)
+
+| Classifier | Features | Validation accuracy | Test accuracy | Test correct |
+| --- | ---: | ---: | ---: | ---: |
+| PCA + indicator regression | 10 | 98.3% | 96.7% | 58/60 |
+| PCA + Gaussian LDA classifier | 10 | 100.0% | 100.0% | 60/60 |
+| PCA + 1-NN | 30 | 100.0% | 100.0% | 60/60 |
+| Raw descriptors + 1-NN | 384 | 95.0% | 100.0% | 60/60 |
+
+![Validation accuracy versus retained dimensions and held-out accuracy for the original classifier experiment](results/demo/classification_accuracy.png)
+
+<details>
+<summary>View confusion matrices and the test-set PCA embedding</summary>
+
+![Four digit confusion matrices on the held-out test voice](results/demo/classification_confusion.png)
+
+![First two PCA coordinates of the held-out digit descriptors](results/demo/classification_embedding.png)
+
+</details>
+
+### Digit classification vs. alternative transforms
+
+This experiment fixes the classifier to 1-NN and varies the projection. LDA learns the projection from training labels and supports up to nine dimensions for ten classes. The table shows test accuracy at the four budgets shared by every method. [Full classification comparison](results/comparison/classification_comparison.csv)
+
+| `k` | PCA ↑ | DCT ↑ | Haar wavelets ↑ | Random projection ↑ | LDA ↑ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 61.7% | 35.0% | 35.0% | 28.3% | 46.7% |
+| 2 | 88.3% | 50.0% | 41.7% | 43.3% | 68.3% |
+| 5 | 100.0% | 98.3% | 56.7% | 71.7% | 96.7% |
+| 9 | 98.3% | 100.0% | 90.0% | 80.0% | 100.0% |
+
+Selecting each method's best `k` on validation accuracy, with smaller values breaking ties, gives the results below. All five got 60/60 on the test voice at those settings. The validation scores and retained dimensions show differences that test accuracy alone misses. [Validation-selected results](results/comparison/classification_selected.csv) · [Comparison settings](results/comparison/comparison_metadata.json)
+
+| Projection + 1-NN | Selected `k` | Validation accuracy | Test accuracy |
+| --- | ---: | ---: | ---: |
+| PCA | 50 | 98.3% | 100.0% |
+| DCT | 20 | 100.0% | 100.0% |
+| Haar wavelets | 100 | 100.0% | 100.0% |
+| Random projection | 200 | 96.7% | 100.0% |
+| LDA | 9 | 88.3% | 100.0% |
+
+![Validation and test digit accuracy versus retained dimensions for all five projections](results/comparison/classification_comparison.png)
 
 ## Quick start
 
@@ -28,6 +160,7 @@ Run these commands from the project directory with the Python environment from Q
 | Reconstruct waveforms | `python code/run_waveform.py` | `results/waveform/` with quality metrics, plots, and WAV examples |
 | Reconstruct from STFT | `python code/run_stft.py` | `results/stft/` with quality metrics, plots, and WAV examples |
 | Classify spoken digits | `python code/run_classification.py` | `results/classification/` with accuracy, predictions, and confusion matrices |
+| Compare dimensionality reduction methods | `python code/run_comparison.py` | `results/comparison/` with reconstruction and classification comparisons |
 | Generate HTML and PDF reports | `python code/make_report.py results/waveform` | Reports in the supplied waveform, STFT, classification, or full-run directory |
 | Run the full demo | `python code/audio_pca.py` | `results/demo/` with both reconstructions, classification, and reports |
 | Regenerate synthetic recordings | `python code/prepare_data.py demo` | WAVs in `data/demo/` (requires eSpeak) |
@@ -35,6 +168,26 @@ Run these commands from the project directory with the Python environment from Q
 | Run the tests | `python -m pytest -q tests` | Test summary in the terminal |
 
 Pass `--help` to an analysis script to see its options. Use `--method waveform` or `--method stft` with `run_pca.py` to inspect one basis. Use `--data` to select your recordings and `--out` to give each experiment its own directory.
+
+## Compare dimensionality reduction methods
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python code/run_comparison.py
+```
+
+Within each task, the methods share the same speaker split and training-set centering. Waveform reconstruction compares PCA with DCT, Haar wavelets, and random projection at `k = 2, 5, 10, 20, 50, 100, 200`. Classification compares those methods and adds linear discriminant analysis (LDA) at matched dimensions. The classification grid also includes `k = 1` and `k = 9`. Each method runs only at dimensions supported by the training data and its projection.
+
+| Method | How it reduces dimensions |
+| --- | --- |
+| PCA | Learns directions that preserve the most training variance. |
+| Discrete cosine transform (DCT) | Keeps the lowest-frequency cosine coefficients first. |
+| Haar wavelets | Keeps the global average and progressively finer local differences. |
+| Random projection | Keeps the first `k` directions of an orthonormal basis generated from seeded Gaussian noise. |
+| LDA | Uses training digit labels to learn directions with high between-class separation relative to within-class variation. |
+
+LDA is used for classification because its objective is class separation. It uses a ridge equal to `0.001` times the average within-class variance and supports up to nine directions for ten classes. All five methods use the same 1-NN classifier after projection. The full demo also evaluates LDA as a standalone classifier on PCA features. [LDA dimensionality reduction](https://scikit-learn.org/stable/modules/generated/sklearn.discriminant_analysis.LinearDiscriminantAnalysis.html)
+
+`reconstruction_comparison.csv` reports validation and test MSE, RMSE, relative L2 error, and SNR after reconstructing the same waveform frames. `classification_comparison.csv` reports validation and test accuracy for the same 1-NN classifier on reduced time–frequency descriptors. DCT and Haar use separable bases across both descriptor axes. `classification_selected.csv` gives the held-out test accuracy at each method's best validation `k`, favoring smaller `k` on ties. The two PNGs plot the metrics against `k`, and `comparison_metadata.json` records the dataset and split settings.
 
 ## Real dataset: Free Spoken Digit Dataset
 
@@ -84,6 +237,7 @@ AudioPCA_Project/
     run_waveform.py            # run waveform PCA reconstruction
     run_stft.py                # run STFT PCA reconstruction
     run_classification.py      # evaluate spoken-digit classifiers
+    run_comparison.py          # compare PCA, DCT, Haar, random projection, and LDA
     prepare_data.py            # FSDD download and offline demo generator
     make_report.py             # regenerate HTML listening report and PDF
   data/demo/                   # synthetic WAVs and provenance JSON
@@ -99,12 +253,13 @@ AudioPCA_Project/
     audio/                     # original and reconstructed WAV files
     report.html                # browser-based audio listening and analysis
     report.pdf                 # printable report generated from metrics
+  results/comparison/          # baseline metrics, plots, and validation-selected results
   report/README.md             # report locations and submission notes
 ```
 
 ## Reproducibility and limitations
 
-The included demo was executed locally and the tests passed. Real FSDD execution was blocked by network access; its results are not supplied. Single-speaker test accuracy is not a population-level benchmark. PCA can preserve variance without preserving perceptually important information, and waveform phases and timing can make raw-waveform PCA inefficient. SNR and RMSE alone are not perceptual intelligibility metrics. No claim of real speech compression superiority is made. For a stronger study, use real FSDD, repeat across speaker splits and report mean/std; optionally compare different frame lengths, overlaps or DCT, or measure classification on reconstructed clips separately.
+The included demo was executed locally and the tests passed. Real FSDD execution was blocked by network access; its results are not supplied. Single-speaker test accuracy is not a population-level benchmark. PCA can preserve variance without preserving perceptually important information, and waveform phases and timing can make raw-waveform PCA inefficient. SNR and RMSE alone are not perceptual intelligibility metrics. No claim of real speech compression superiority is made. For a stronger study, use real FSDD, repeat across speaker splits and report mean/std; optionally compare different frame lengths or overlaps, or measure classification on reconstructed clips separately.
 
 ## Sources and academic integrity
 

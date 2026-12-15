@@ -1,0 +1,6 @@
+method,k,validation_accuracy,test_accuracy
+PCA,50,0.9833333333333333,1.0
+DCT,20,1.0,1.0
+Haar wavelets,100,1.0,1.0
+Random projection,200,0.9666666666666667,1.0
+LDA,9,0.8833333333333333,1.0

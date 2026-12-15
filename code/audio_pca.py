@@ -15,7 +15,9 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 SR, FRAME, HOP = 8000, 400, 200
+DESCRIPTOR_SHAPE = (24, 16)
 EPS = 1e-12
+LDA_RIDGE = 1e-3
 
 @dataclass
 class PCA:
@@ -123,14 +125,15 @@ def spectral_descriptor(a):
     power=S[:d]**2+S[d:]**2
     # Peak normalization removes recording gain. Frequency bands are linear, not mel.
     power/=max(power.max(),EPS)
-    bands=np.array([power[idx].mean(axis=0) for idx in np.array_split(np.arange(d),24)])
+    frequency_bands, time_bins = DESCRIPTOR_SHAPE
+    bands=np.array([power[idx].mean(axis=0) for idx in np.array_split(np.arange(d),frequency_bands)])
     log=np.log1p(1000*bands)
-    old=np.linspace(0,1,log.shape[1]); new=np.linspace(0,1,16)
+    old=np.linspace(0,1,log.shape[1]); new=np.linspace(0,1,time_bins)
     return np.array([np.interp(new,old,row) for row in log]).ravel()
 
 def affine(Z): return np.vstack([np.ones(Z.shape[1]),Z])
 
-def fit_predict(method,train,y,test,ridge=1e-3):
+def fit_predict(method,train,y,test,ridge=LDA_RIDGE):
     classes=np.unique(y)
     if method=='Indicator regression':
         Y=(classes[:,None]==y[None,:]).astype(float)
@@ -156,13 +159,17 @@ def write_csv(path,rows):
     with path.open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
 
-def fit_frame_pca(method, train_clips, out, seed, max_frames):
-    transform, _ = RECONSTRUCTION_METHODS[method]
+def sample_training_frames(transform, train_clips, seed, max_frames):
     train = np.concatenate([transform(clip.audio) for clip in train_clips], axis=1)
     all_frames = train.shape[1]
     if all_frames > max_frames:
         indices = np.random.default_rng(seed).choice(all_frames, max_frames, replace=False)
         train = train[:, indices]
+    return train, all_frames
+
+def fit_frame_pca(method, train_clips, out, seed, max_frames):
+    transform, _ = RECONSTRUCTION_METHODS[method]
+    train, all_frames = sample_training_frames(transform, train_clips, seed, max_frames)
     model = PCA.fit(train)
     del train
 
@@ -251,8 +258,14 @@ def analyze_reconstruction(method,split,out,seed,max_frames):
     save_plot(out/f'{method}_examples.png')
     return {**summary, 'validation_k_for_10pct_error': target, 'rows': rows, 'demos': demos}
 
+def classification_data(split):
+    features = {name: np.column_stack([spectral_descriptor(clip.audio) for clip in clips])
+                for name, clips in split.items()}
+    labels = {name: np.array([clip.digit for clip in clips]) for name, clips in split.items()}
+    return features, labels
+
 def classify(split,out):
-    X={s:np.column_stack([spectral_descriptor(c.audio) for c in clips]) for s,clips in split.items()}; y={s:np.array([c.digit for c in clips]) for s,clips in split.items()}
+    X, y = classification_data(split)
     pca=PCA.fit(X['train']); kmax=min(pca.basis.shape[1],len(y['train'])-10); ks=sorted(set(k for k in [2,5,10,20,30,50,75,100,pca.k_for(.9)] if k<=kmax))
     if not ks: raise ValueError('Not enough training examples for classification')
     Z={s:pca.encode(a,max(ks)) for s,a in X.items()}; methods=['Indicator regression','LDA','1-NN']; rows=[]; summary=[]; matrices=[]; pred_rows=[]
@@ -283,7 +296,7 @@ def classify(split,out):
     plt.figure(figsize=(5,4)); xy=pca.encode(X['test'],2)
     for d in range(10): plt.scatter(xy[0,y['test']==d],xy[1,y['test']==d],label=str(d),s=15)
     plt.xlabel('PC1'); plt.ylabel('PC2'); plt.legend(ncol=2,fontsize=8); plt.title('Held-out speaker: PCA feature space'); save_plot(out/'classification_embedding.png')
-    return {'descriptor_dim':X['train'].shape[0],'candidate_k':ks,'summary':summary,'confusion_matrices':[m.tolist() for m in matrices],'lda_ridge':1e-3}
+    return {'descriptor_dim':X['train'].shape[0],'candidate_k':ks,'summary':summary,'confusion_matrices':[m.tolist() for m in matrices],'lda_ridge':LDA_RIDGE}
 
 def experiment_parser(description, output_name, *, frame_pca=True):
     parser = argparse.ArgumentParser(description=description)

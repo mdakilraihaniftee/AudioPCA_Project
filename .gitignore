@@ -5,3 +5,9 @@ __pycache__/
 
 /results/*
 !/results/demo/
+!/results/comparison/
+/results/comparison/*
+!/results/comparison/*_comparison.csv
+!/results/comparison/*_comparison.png
+!/results/comparison/classification_selected.csv
+!/results/comparison/comparison_metadata.json
